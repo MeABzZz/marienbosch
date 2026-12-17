@@ -221,9 +221,37 @@ function Game(gameMap, tileSet, snowTileSet, spriteSheet, difficulty, name) {
   this.congratsWindow = new CongratsWindow(opacityLayerID, 'congratsWindow');
   this.congratsWindow.addEventListener(Messages.CONGRATS_WINDOW_CLOSED, this.genericDialogClosure);
 
-  // Listen for touches, so we can warn tablet users
-  this.touchListener = touchListener.bind(this);
-  window.addEventListener('touchstart', this.touchListener, false);
+  // Touch play: tap to apply a tool, swipe to pan. Mouse and keyboard stay unchanged.
+  const surface = document.getElementById(GameCanvas.DEFAULT_ID);
+  let gesture = null;
+  surface.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'touch' || !e.isPrimary) return;
+    gesture = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false };
+    surface.setPointerCapture(e.pointerId);
+  });
+  surface.addEventListener('touchstart', e => e.preventDefault(), { passive: false });
+  surface.addEventListener('pointermove', e => {
+    if (!gesture || gesture.id !== e.pointerId || this.dialogOpen) return;
+    const dx = e.clientX - gesture.x, dy = e.clientY - gesture.y;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 17) return;
+    if (Math.abs(dx) > Math.abs(dy)) {
+      if (dx > 0) this.gameCanvas.moveWest(); else this.gameCanvas.moveEast();
+      gesture.x = e.clientX;
+    } else {
+      if (dy > 0) this.gameCanvas.moveNorth(); else this.gameCanvas.moveSouth();
+      gesture.y = e.clientY;
+    }
+    gesture.moved = true;
+  });
+  surface.addEventListener('pointerup', e => {
+    if (!gesture || gesture.id !== e.pointerId) return;
+    if (!gesture.moved && !this.dialogOpen && this.inputStatus.currentTool) {
+      const r = surface.getBoundingClientRect();
+      this.handleTool({ x: e.clientX - r.left, y: e.clientY - r.top });
+    }
+    gesture = null;
+  });
+  surface.addEventListener('pointercancel', () => { gesture = null; });
 
   // Unhide controls
   this.revealControls();
