@@ -22,7 +22,9 @@
     <meta name="robots" content="noindex">
     <link rel="stylesheet" media="screen" type="text/css" href="css/style.css">
     <link rel="stylesheet" href="css/marienbosch-river-v2.css">
-    <title>Mariënbosch | City Builder</title>
+    <title>OpenCity | City Builder</title>
+    <meta property="og:title" content="OpenCity | City Builder">
+    <meta property="og:description" content="Build your own riverfront town on the Mariënbosch map.">
   </head>
   <body>
     <img id="tiles" class="imageData" src="images/tiles.png" alt="These are the game's principal tiles">
@@ -30,7 +32,7 @@
     <img id="sprites" class="imageData" src="images/sprites.png" alt="These are the game's sprites">
     <header id="header" class="chunk border-bottom padding10">
       <div class="left inlineblock">
-        <h1 id="title" class="white fontlarge">Mariënbosch</h1>
+        <h1 id="title" class="white fontlarge">OpenCity</h1>
       </div>
       <nav class="white right padding10 inlineblock">
         <ul>
@@ -45,7 +47,7 @@
         <div class="hidden" id="opaque"></div>
         <div data-hasscript="false" id="loadingBanner" class="alignCenter padding10 mintcream chunk shadow centred">Loading</div>
         <div id="splash" class="mintcream awaitGeneration open shadow padding10 centred">
-          <p id="scenario-name" class="scenario-kicker">Commewijne / Scenario 01</p>
+          <p id="scenario-name" class="scenario-kicker">Mariënbosch / Scenario 01</p>
           <h2 class="scenario-title">Build the first river city.</h2>
           <p class="scenario-lede">Zone homes and jobs, run power and roads, and balance your budget. Play on an angled map of the Commewijne riverfront. The playable area is approximate, not a property survey.</p>
           <div id="splashContainer"></div>
@@ -162,14 +164,14 @@
         <div id="tooSmall" data-hasscript="false" class="mintcream open"><div id="tooSmallInner" class="alignCenter padding10"><h2 class="chunk">Uh-oh!</h2><p>This screen is too small&mdash;I won't be able to fit in all the controls, buttons and gizmos! Sorry!</p></div></div>
         <noscript>
           <div id="noscript" class="open mintcream centred padding10">
-            <h1 class="chunk alignCenter">Mariënbosch</h1>
-            <p class="padding10">Mariënbosch needs JavaScript.</p>
+            <h1 class="chunk alignCenter">OpenCity</h1>
+            <p class="padding10">OpenCity needs JavaScript.</p>
             <p class="padding10">Unfortunately, the <abbr title="Javascript">JS</abbr> stands for "<em>Javascript</em>", which appears to be disabled on your system. Consult your browser's documentation on how to enable Javascript!</p>
           </div>
         </noscript>
       </main>
       <footer id="footer" class="alignCenter chunk white padding10">
-        Experimental, modified edition. All currency and plots are fictional. <a href="https://www.google.com/maps/place/5.87655,-55.014736/@5.87655,-55.014736,1140m" target="_blank" rel="noopener">View real site</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> · <a href="MAP-DATA.md">Map data</a> · <a href="marienbosch-source-v2.zip">Download corresponding source</a> · <a href="COPYING">GPLv3</a>
+        Experimental, modified edition. All currency and plots are fictional. <a href="https://www.google.com/maps/place/5.87655,-55.014736/@5.87655,-55.014736,1140m" target="_blank" rel="noopener">View real site</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> · <a href="MAP-DATA.md">Map data</a> · <a href="opencity-source.zip">Download corresponding source</a> · <a href="COPYING">GPLv3</a>
         <div id="author" class="open">Upstream game by <a rel="author" href="http://www.graememcc.co.uk" target="_blank">Graeme McCutcheon</a><i><a rel="author" href="https://twitter.com/graememcc" target="_blank">(@graememcc)</a></i> and <a rel="author" href="https://github.com/graememcc/micropolisJS/graphs/contributors" target="_blank">contributors</a>
           <div id="build">Build: <%= htmlWebpackPlugin.options.gitHash %></div>
         </div>
