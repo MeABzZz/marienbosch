@@ -69,7 +69,7 @@ var Storage = {
 
 
 Object.defineProperty(Storage, 'CURRENT_VERSION', MiscUtils.makeConstantDescriptor(3));
-Object.defineProperty(Storage, 'KEY', MiscUtils.makeConstantDescriptor('micropolisJSGame'));
+Object.defineProperty(Storage, 'KEY', MiscUtils.makeConstantDescriptor('marienbosch-city-game-v1'));
 Object.defineProperty(Storage, 'canStore', MiscUtils.makeConstantDescriptor(window.localStorage !== undefined));
 
 
