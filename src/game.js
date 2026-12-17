@@ -233,14 +233,10 @@ function Game(gameMap, tileSet, snowTileSet, spriteSheet, difficulty, name) {
   surface.addEventListener('pointermove', e => {
     if (!gesture || gesture.id !== e.pointerId || this.dialogOpen) return;
     const dx = e.clientX - gesture.x, dy = e.clientY - gesture.y;
-    if (Math.max(Math.abs(dx), Math.abs(dy)) < 17) return;
-    if (Math.abs(dx) > Math.abs(dy)) {
-      if (dx > 0) this.gameCanvas.moveWest(); else this.gameCanvas.moveEast();
-      gesture.x = e.clientX;
-    } else {
-      if (dy > 0) this.gameCanvas.moveNorth(); else this.gameCanvas.moveSouth();
-      gesture.y = e.clientY;
-    }
+    if (!gesture.moved && Math.max(Math.abs(dx), Math.abs(dy)) < 8) return;
+    this.gameCanvas.riverView.panPixels(dx,dy);
+    gesture.x = e.clientX;
+    gesture.y = e.clientY;
     gesture.moved = true;
   });
   surface.addEventListener('pointerup', e => {
@@ -252,6 +248,16 @@ function Game(gameMap, tileSet, snowTileSet, spriteSheet, difficulty, name) {
     gesture = null;
   });
   surface.addEventListener('pointercancel', () => { gesture = null; });
+  surface.addEventListener('wheel', e => {
+    e.preventDefault();
+    this.gameCanvas.riverView.magnify(e.deltaY<0?1.1:1/1.1);
+  }, {passive:false});
+  surface.parentElement.classList.add('city-started');
+  document.getElementById('mapZoomIn').onclick = () => this.gameCanvas.riverView.magnify(1.25);
+  document.getElementById('mapZoomOut').onclick = () => this.gameCanvas.riverView.magnify(.8);
+  document.getElementById('mapReset').onclick = () => {
+    Object.assign(this.gameCanvas.riverView,{x:39,y:62,zoom:1,dirty:true});
+  };
 
   // Unhide controls
   this.revealControls();
@@ -689,7 +695,7 @@ var tick = function() {
   this.handleInput();
 
   if (this.dialogOpen) {
-    window.setTimeout(this.tick, 0);
+    window.setTimeout(this.tick, 16);
     return;
   }
 
@@ -701,7 +707,7 @@ var tick = function() {
   // Run this even when paused: you can still build when paused
   this.mouse = this.calculateMouseForPaint();
 
-  window.setTimeout(this.tick, 0);
+  window.setTimeout(this.tick, 16);
 };
 
 

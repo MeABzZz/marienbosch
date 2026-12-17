@@ -1,6 +1,6 @@
-# Mariënbosch · City Builder
+# OpenCity
 
-A standalone, modified edition of the classic city simulation, built on [Graeme McCutcheon's HTML5 port](https://github.com/graememcc/micropolisJS). The Commewijne scenario uses a repeatable, fictional river and canal map inspired by Suriname. It is not a land survey, an investment offering, or a real property transaction. Nothing in a save or in the game grants real-world rights.
+A standalone, modified edition of the classic city simulation, built on [Graeme McCutcheon's HTML5 port](https://github.com/graememcc/micropolisJS). Mariënbosch, the first scenario, uses the real Commewijne shoreline and mapped canals, generalized into an approximate playable area. See [map provenance](MAP-DATA.md). It is not a land survey, an investment offering, or a real property transaction. Nothing in a save or in the game grants real-world rights.
 
 Start on the default map, or switch to a random map. Use the build menu to zone land, add a power plant and connect buildings with power lines and roads. The original simulation handles traffic, population, demand, spending, taxes and disasters. Use arrow keys or WASD to pan with a keyboard. On a touch screen, tap to build and swipe to pan. Save stores progress in the current browser.
 

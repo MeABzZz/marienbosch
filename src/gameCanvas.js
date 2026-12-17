@@ -11,6 +11,7 @@
  *
  */
 
+import { RiverView } from './riverView.js';
 import $ from "jquery";
 
 import { AnimationManager } from './animationManager.js';
@@ -82,6 +83,10 @@ GameCanvas.prototype.init = function(map, tileSet, spriteSheet, animationManager
   this._tileSet = tileSet;
   var w = this._tileSet.tileWidth;
   this._map = map;
+  if (this._canvas.id === GameCanvas.DEFAULT_ID) {
+    this.riverView = new RiverView(this._canvas, map);
+    if (map.getTileValue(58, 39) !== 0) this.riverView.pan(20,-12);
+  }
   this.animationManager = new AnimationManager(map);
 
   if (this._canvas.width < w || this._canvas.height < w)
@@ -174,6 +179,7 @@ GameCanvas.prototype.disallowOffMap = function() {
 
 
 GameCanvas.prototype.moveNorth = function() {
+  if (this.riverView) { this.riverView.pan(-1,-1); return; }
   if (!this.ready)
     throw new Error('Not ready!');
 
@@ -183,6 +189,7 @@ GameCanvas.prototype.moveNorth = function() {
 
 
 GameCanvas.prototype.moveEast = function() {
+  if (this.riverView) { this.riverView.pan(1,-1); return; }
   if (!this.ready)
     throw new Error('Not ready!');
 
@@ -192,6 +199,7 @@ GameCanvas.prototype.moveEast = function() {
 
 
 GameCanvas.prototype.moveSouth = function() {
+  if (this.riverView) { this.riverView.pan(1,1); return; }
   if (!this.ready)
     throw new Error('Not ready!');
 
@@ -201,6 +209,7 @@ GameCanvas.prototype.moveSouth = function() {
 
 
 GameCanvas.prototype.moveWest = function() {
+  if (this.riverView) { this.riverView.pan(-1,1); return; }
   if (!this.ready)
     throw new Error('Not ready!');
 
@@ -277,6 +286,7 @@ GameCanvas.prototype.getMaxTile = function() {
 
 
 GameCanvas.prototype.canvasCoordinateToTileOffset = function(x, y) {
+  if (this.riverView) return this.riverView.tile(x,y);
   if (arguments.length < 2)
     throw new Error('GameCanvas canvasCoordinateToTileOffset called with too few arguments ' + [].toString.apply(arguments));
 
@@ -289,6 +299,7 @@ GameCanvas.prototype.canvasCoordinateToTileOffset = function(x, y) {
 
 
 GameCanvas.prototype.canvasCoordinateToTileCoordinate = function(x, y) {
+  if (this.riverView) return this.riverView.tile(x,y);
   if (arguments.length < 2)
     throw new Error('GameCanvas canvasCoordinateToTileCoordinate called with too few arguments ' + [].toString.apply(arguments));
 
@@ -304,6 +315,7 @@ GameCanvas.prototype.canvasCoordinateToTileCoordinate = function(x, y) {
 
 
 GameCanvas.prototype.canvasCoordinateToPosition = function(x, y) {
+  if (this.riverView) { const tile = this.riverView.tile(x,y); return tile ? new Position(tile.x,tile.y) : null; }
   if (arguments.length < 2)
     throw new Error('GameCanvas canvasCoordinateToPosition called with too few arguments ' + [].toString.apply(arguments));
 
@@ -581,6 +593,16 @@ GameCanvas.prototype._paintTiles = function(ctx, paintData) {
 
 
 GameCanvas.prototype.paint = function(mouse, sprites, isPaused) {
+  if (this.riverView) {
+    if (this._pendingDimensionChange) {
+      this._calculateDimensions(true);
+      this._pendingDimensionChange = false;
+      this.riverView.dirty = true;
+    }
+    this.riverView.render(mouse);
+    return;
+  }
+
   var i, l, x, y, row, damaged, xBound, yBound, index;
 
   if (!this.ready)
