@@ -81,8 +81,8 @@ var regenerateMap = function(e) {
 
   this.randomTerrain = !this.randomTerrain;
   this.map = this.randomTerrain ? MapGenerator() : makeCommewijneMap();
-  $('#scenario-name').text(this.randomTerrain ? 'Free build' : 'Commewijne / Scenario 01');
-  $('#splashGenerate').text(this.randomTerrain ? 'Return to Commewijne' : 'Try a random map');
+  $('#scenario-name').text(this.randomTerrain ? 'Free build' : 'Mariënbosch / Scenario 01');
+  $('#splashGenerate').text(this.randomTerrain ? 'Return to Mariënbosch' : 'Try a random map');
   this.splashCanvas.paint(this.map);
 };
 
