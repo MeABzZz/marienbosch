@@ -16,6 +16,7 @@ import $ from "jquery";
 import { Config } from './config.js';
 import { Game } from './game.js';
 import { MapGenerator } from './mapGenerator.js';
+import { makeCommewijneMap } from './commewijne.js';
 import { Simulation } from './simulation.js';
 import { SplashCanvas } from './splashCanvas.js';
 import { Storage } from './storage.js';
@@ -32,11 +33,11 @@ var onresize = null;
 
 
 // If the window is initially too small, try and relaunch if it gets bigger
-var makeResizeListener = function(tileSet, spriteSheet) {
-  return function(tileSet, spriteSheet, e) {
+var makeResizeListener = function(tileSet, snowTileSet, spriteSheet) {
+  return function(tileSet, snowTileSet, spriteSheet, e) {
     $(window).off('resize');
-    var s = new SplashScreen(tileSet, spriteSheet);
-  }.bind(null, tileSet, spriteSheet);
+    var s = new SplashScreen(tileSet, snowTileSet, spriteSheet);
+  }.bind(null, tileSet, snowTileSet, spriteSheet);
 };
 
 
@@ -44,7 +45,7 @@ function SplashScreen(tileSet, snowTileSet, spriteSheet) {
   // We don't launch the game if the screen is too small, however, we should retain the right to do so
   // should the situation change...
   if ($('#tooSmall').is(':visible')) {
-    onresize = makeResizeListener(tileSet, spriteSheet);
+    onresize = makeResizeListener(tileSet, snowTileSet, spriteSheet);
     $(window).on('resize', onresize);
     return;
   }
@@ -52,7 +53,7 @@ function SplashScreen(tileSet, snowTileSet, spriteSheet) {
   this.tileSet = tileSet;
   this.snowTileSet = snowTileSet;
   this.spriteSheet = spriteSheet;
-  this.map = MapGenerator();
+  this.map = makeCommewijneMap();
 
   // Set up listeners on buttons. When play is clicked, we will move on to get the player's desired
   // difficulty level and city name before launching the game properly
@@ -78,7 +79,10 @@ function SplashScreen(tileSet, snowTileSet, spriteSheet) {
 var regenerateMap = function(e) {
   e.preventDefault();
 
-  this.map = MapGenerator();
+  this.randomTerrain = !this.randomTerrain;
+  this.map = this.randomTerrain ? MapGenerator() : makeCommewijneMap();
+  $('#scenario-name').text(this.randomTerrain ? 'Free build' : 'Commewijne / Scenario 01');
+  $('#splashGenerate').text(this.randomTerrain ? 'Return to Commewijne' : 'Try a random map');
   this.splashCanvas.paint(this.map);
 };
 
