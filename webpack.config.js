@@ -39,6 +39,7 @@ function copyStaticAssets() {
       'LICENSE',
       'COPYING',
       'MicropolisPublicNameLicense.md',
+      'MAP-DATA.md',
     ]
   });
 }
@@ -121,7 +122,7 @@ function commonOptions() {
     },
     output: {
       path: path.resolve(__dirname, OUTPUT_DIRECTORY),
-      filename: 'src/micropolis.js'
+      filename: 'src/marienbosch-river.[contenthash:12].js'
     },
     plugins: [
       cleanUpLeftovers(),
