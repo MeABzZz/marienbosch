@@ -1,0 +1,72 @@
+/* Mariënbosch, 2026. GPLv3 with upstream additional terms. */
+body {background:#0d211c;font: 1rem/1.43 system-ui,sans-serif}
+#header, #footer {background:#102c24;background-image:none;color:#e7f3e8}
+#header #title {font-family:system-ui,sans-serif;letter-spacing:-.055em;font-weight:820;margin-left:14px}
+#splash {box-sizing:border-box;width:min(660px,calc(100% - 28px));height:auto;padding:clamp(16px,3vw,30px);border:1px solid #385f50;border-radius:17px;background:#142e25;color:#eff6ed;display:none}
+#splash[style*="display: block"] {display:block}
+.scenario-kicker {color:#a3d89e;letter-spacing:.14em;text-transform:uppercase;font-weight:750;font-size:.75rem}
+.scenario-title {font-size:clamp(1.65rem,5vw,2.8rem);letter-spacing:-.055em;line-height:1.03;margin:6px 0 10px}
+.scenario-lede {color:#b9cbbd;max-width:48ch;margin-bottom:15px}
+#splashContainer,#splashButtonContainer,#splashButtons {position:static}
+#splashContainer canvas {display:block;width:100%;height:auto;max-height:32vh;object-fit:contain;image-rendering:pixelated;background:#1b3d31;border-radius:9px}
+#splashButtons {display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#splashButtons button {margin:0;height:auto;min-height:40px;font:700 .88rem system-ui,sans-serif}
+#splashPlay {order:-1;background:#cbf49a;color:#183521}
+#splashGenerate {background:#274c40}
+#splashLoad {background:#406958;color:white}
+#splashLoad:disabled {opacity:.5;cursor:default}
+#canvasContainer > canvas {touch-action:none}
+#footer {font-family:system-ui,sans-serif;font-size:.76rem}
+#start {padding:18px;max-width:calc(100vw - 56px)}
+#tooSmall[data-hasscript=true] {display:none}
+@media(max-width:620px) {
+  #header nav {padding:0}
+  #header #title {margin:0;font-size:1.3rem}
+  #header nav li {padding:3px}
+  #footer {font-size:.64rem;height:auto;padding:4px}
+  #canvasContainer {bottom:48px}
+  #infobar {left:0;right:0;top:0;width:auto;height:auto;padding:3px 5px}
+  #infobar .inner {display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 5px;font-size:.72rem}
+  #infobar .inner br {display:none}
+  #miscButtons {left:0;right:0;top:48px;width:auto;height:auto;padding:2px}
+  #miscButtons .inner {display:flex; flex-wrap:wrap;gap:2px}
+  #miscButtons .inner button {font-size:.66rem;width:auto;padding:3px 5px;height:27px}
+  #controls {left:0;right:0;top:auto;bottom:0;width:auto;height:auto;padding:2px 4px}
+  #controls #buttons {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+  #controls .toolButton {margin:0;width:100%;height:33px;font-size:.65rem;line-height:1.15}
+  #RCIContainer {display:none}
+  #notifications {top:84px;bottom:auto;font-size:.7rem;pointer-events:none}
+  .modal {max-width:calc(100vw - 15px);max-height:75vh;overflow:auto}
+}
+.scenario-map-note{margin-top:6px;color:#a8c9b7;font-size:.78rem}
+#splashContainer canvas{background:#162b24;width:100%;max-height:none;image-rendering:auto}
+#mapControls{display:none}
+.city-started #mapControls{display:grid;gap:5px;position:absolute;right:12px;bottom:14px;z-index:2}
+#mapControls button{font:700 .83rem system-ui,sans-serif;color:#eff7ed;background:#19382d;border:1px solid #6b8870;border-radius:9px;min-width:44px;height:40px;padding:4px 7px}
+#mapControls button:nth-child(-n+2){font-size:1.22rem}
+.city-started #infobar,.city-started #miscButtons,.city-started #controls,.city-started #RCIContainer{background:#17352cec;color:#f0f5da;border:1px solid #739077;border-radius:12px}
+.city-started #infobar{font-size:.91rem}
+.city-started #buttons button{background:#355144;color:#f2f7ec;border-radius:7px}
+.city-started #buttons button.selected{background:#cbf49a;color:#112a20}
+.city-started #controls #toolInfo{color:#d8e8bc;min-height:23px}
+.city-started #controls #buttons{padding:3px}
+@media(max-width:620px){
+ .city-started #mapControls{bottom:213px;right:7px}
+ .city-started #controls{border-radius:12px 12px 0 0}
+ .city-started #controls .toolButton{min-height:36px;line-height:1.1;font-size:.71rem}
+ .city-started #miscButtons {top:42px}
+ .city-started #notifications {top:82px}
+}
+.city-started #miscButtons .miscButton{background:#345448;color:#eaf5e9;font-family:system-ui,sans-serif;border-radius:6px}
+.city-started #miscButtons .miscButton:hover,.city-started #buttons button:hover{background:#53775c}
+.city-started #notifications{color:#172e22;background:#e5efda;border:0;border-radius:7px;font-size:.85rem}
+.city-started #controls #buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.city-started #controls #buttons .toolButton{width:100%;margin:0;height:33px;font:650 .76rem system-ui,sans-serif}
+@media(min-width:621px){
+ .city-started #controls{width:286px;height:auto;padding:7px}
+ .city-started #mapControls{bottom:95px}
+}
+@media(max-width:620px){
+ .city-started #controls #buttons{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+ .city-started #controls #buttons .toolButton{height:36px;font-size:.66rem}
+}
