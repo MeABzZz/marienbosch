@@ -11,6 +11,7 @@
  *
  */
 
+import { RiverView } from './riverView.js';
 import $ from "jquery";
 
 import { MiscUtils } from './miscUtils.js';
@@ -87,19 +88,12 @@ SplashCanvas.prototype._paintTile = function(tileVal, x, y, ctx) {
 
 // Loop through the given map, painting each tile scaled down
 SplashCanvas.prototype.paint = function(map) {
-  var ctx = this._canvas.getContext('2d');
-  ctx.clearRect(0, 0, this._canvas.width, this._canvas.height);
-
-  for (var y = 0; y < map.height; y++) {
-    for (var x = 0; x < map.width; x++) {
-      this._paintTile(map.getTileValue(x, y), x, y, ctx);
-    }
-  }
+  new RiverView(this._canvas,map,{overview:true,x:38,y:67,zoom:5.8}).render(null,true);
 };
 
 
-SplashCanvas.DEFAULT_WIDTH = 360;
-SplashCanvas.DEFAULT_HEIGHT = 300;
+SplashCanvas.DEFAULT_WIDTH = 760;
+SplashCanvas.DEFAULT_HEIGHT = 320;
 SplashCanvas.DEFAULT_ID = 'SplashCanvas';
 
 
